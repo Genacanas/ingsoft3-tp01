@@ -154,8 +154,8 @@ jobs:
         run: |
           IMG_API="ghcr.io/genacanas/ingsoft3-tp01-backend:sha-${{ github.sha }}"
           IMG_FRONT="ghcr.io/genacanas/ingsoft3-tp01-frontend:sha-${{ github.sha }}"
-          curl -fsS --max-time 30 --get --data-urlencode "imgURL=$IMG_API" "$HOOK_API"
-          curl -fsS --max-time 30 --get --data-urlencode "imgURL=$IMG_FRONT" "$HOOK_FRONT"
+          curl -4 -fsS --retry 3 --retry-delay 5 --max-time 60 --get --data-urlencode "imgURL=$IMG_API" "$HOOK_API"
+          curl -4 -fsS --retry 3 --retry-delay 5 --max-time 60 --get --data-urlencode "imgURL=$IMG_FRONT" "$HOOK_FRONT"
 
       - name: Smoke test (espera a que QA conteste)
         shell: bash
@@ -260,8 +260,8 @@ jobs:
         run: |
           IMG_API="ghcr.io/genacanas/ingsoft3-tp01-backend:sha-${{ github.sha }}"
           IMG_FRONT="ghcr.io/genacanas/ingsoft3-tp01-frontend:sha-${{ github.sha }}"
-          curl -fsS --max-time 30 --get --data-urlencode "imgURL=$IMG_API" "$HOOK_API"
-          curl -fsS --max-time 30 --get --data-urlencode "imgURL=$IMG_FRONT" "$HOOK_FRONT"
+          curl -4 -fsS --retry 3 --retry-delay 5 --max-time 60 --get --data-urlencode "imgURL=$IMG_API" "$HOOK_API"
+          curl -4 -fsS --retry 3 --retry-delay 5 --max-time 60 --get --data-urlencode "imgURL=$IMG_FRONT" "$HOOK_FRONT"
 
       - name: Smoke test PROD
         shell: bash
