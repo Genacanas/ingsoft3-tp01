@@ -1,145 +1,109 @@
 [![CI](https://github.com/Genacanas/ingsoft3-tp01/actions/workflows/ci.yml/badge.svg)](https://github.com/Genacanas/ingsoft3-tp01/actions/workflows/ci.yml)
 
-# Proyecto IngSoft3 - versión B
+# Gestor de Tareas — Trabajo Integrador (Ing. Software 3)
 
-
-Aquí tienes una propuesta completa y profesional para tu archivo **`README.md`**. Está redactada siguiendo estrictamente las pautas de la cátedra, destacando los pasos para un arranque desde cero y documentando ambas formas de ejecución (compilando localmente o desde las imágenes publicadas en GitHub Container Registry).
-
----
-
-```markdown
-# TP2 — Contenerización y Orquestación (Gestor de Tareas)
-
-Este repositorio contiene la contenerización y orquestación con Docker y Docker Compose para la aplicación del curso (Backend en Python/FastAPI, Frontend en HTML/JS con Nginx como proxy reverso, y base de datos PostgreSQL)[cite: 1].
+Este repositorio contiene la aplicación **Gestor de Tareas** junto con su contenerización, orquestación, pipeline de CI/CD, infraestructura como código (IaC) y observabilidad (Backend en Python/FastAPI, Frontend en HTML/CSS/JS vanilla servido con Nginx como proxy reverso, y base de datos PostgreSQL).
 
 ---
 
-## 📋 Requisitos Previos
+## Requisitos Previos
 
-Para ejecutar la aplicación en cualquier máquina limpia, únicamente se requiere tener instalado[cite: 1]:
+Para ejecutar la aplicación localmente desde cero se requiere tener instalado:
 
-* **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (en Windows/Mac) o **Docker Engine + Docker Compose** (en Linux)[cite: 1].
-* **Git** para clonar el repositorio[cite: 1].
+* **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (Windows/Mac) o **Docker Engine + Docker Compose** (Linux).
+* **Git** para clonar el repositorio.
 
 ---
 
-## 🚀 Guía de Arranque desde Cero
+## Guía de Arranque desde Cero
 
 ### 1. Clonar el Repositorio
 
 ```bash
-git clone [https://github.com/genacanas/ingsoft3-tp01.git](https://github.com/genacanas/ingsoft3-tp01.git)
+git clone https://github.com/Genacanas/ingsoft3-tp01.git
 cd ingsoft3-tp01
-
 ```
 
 ---
 
 ### 2. Configurar las Variables de Entorno
 
-Antes de levantar los contenedores, es obligatorio crear el archivo `.env` a partir de la plantilla de ejemplo. El archivo `.env` contiene las credenciales de la base de datos y no se encuentra versionado en el repositorio por razones de seguridad.
-
-**En Linux / Mac / Git Bash:**
+Antes de levantar los contenedores, crea el archivo `.env` a partir de la plantilla `.env.example`. El archivo `.env` contiene las credenciales de la base de datos y no está versionado en el repositorio.
 
 ```bash
 cp .env.example .env
-
 ```
 
-**En Windows (PowerShell):**
-
-```powershell
-cp .env.example .env
-
-```
-
-(Opcional: puedes editar `.env` para cambiar la contraseña por defecto `DB_PASSWORD` si lo deseas).
+*(Opcional: puedes editar `.env` para cambiar la contraseña por defecto `DB_PASSWORD`.)*
 
 ---
 
 ### 3. Levantar el Sistema
 
-Tienes dos opciones para ejecutar la aplicación:
-
-#### 🔹 Opción A: Compilación Local (`docker-compose.yml`)
+#### Opción A: Compilación Local (`docker-compose.yml`)
 
 Construye las imágenes de Backend y Frontend localmente mediante sus respectivos `Dockerfile`:
 
 ```bash
 docker compose up -d --build
-
 ```
 
-#### 🔹 Opción B: Desde GitHub Container Registry (`docker-compose.registry.yml`)
+#### Opción B: Desde GitHub Container Registry (`docker-compose.registry.yml`)
 
-Descarga e inicia directamente las imágenes públicas publicadas en GHCR sin necesidad de compilar:
+Descarga e inicia directamente las imágenes públicas e inmutables publicadas en GHCR sin compilar localmente:
 
 ```bash
 docker compose -f docker-compose.registry.yml up -d
-
 ```
 
 ---
 
-## 🌐 Accesos a la Aplicación
+## Accesos a la Aplicación
 
 Una vez que los contenedores estén activos:
 
 * **Frontend (Interfaz Web):** [http://localhost:3000](http://localhost:3000)
-
-* **Backend API (Healthcheck / Docs):** [http://localhost:8080/docs](http://localhost:8080/docs) (o `/health`)
-
-
+* **Backend API (Docs / Healthcheck):** [http://localhost:8080/docs](http://localhost:8080/docs) y [http://localhost:8080/health](http://localhost:8080/health)
 
 ---
 
-## 🔍 Verificación y Estado de los Servicios
+## Verificación y Estado de los Servicios
 
-Para verificar que los 3 contenedores estén corriendo correctamente y la base de datos se encuentre en estado `healthy`:
+Para verificar que los 3 contenedores estén corriendo y la base de datos en estado `healthy`:
 
 ```bash
 docker compose ps
-
 ```
 
-Para ver los logs en tiempo real de los servicios:
+Para ver los logs en tiempo real:
 
 ```bash
-# Ver logs de todo el sistema
+# Todos los servicios
 docker compose logs -f
 
-# Ver logs solo del backend
+# Solo backend
 docker compose logs -f backend
-
 ```
 
 ---
 
-## 🛑 Detener el Sistema y Gestión de Persistencia
+## Detener el Sistema y Gestión de Persistencia
 
-### Apagado normal (Conserva los datos de la base de datos)
-
-Apaga y remueve los contenedores manteniéndolos limpios, pero **conservando el volumen de datos** `db_data`:
+* **Apagado normal (conserva los datos en el volumen `db_data`):**
 
 ```bash
 docker compose down
-
 ```
 
-### Apagado completo (Limpia los volúmenes de datos)
-
-Apaga los contenedores y **elimina los volúmenes**, reiniciando la base de datos a su estado vacío:
+* **Apagado completo (elimina contenedores y volúmenes):**
 
 ```bash
 docker compose down -v
-
 ```
 
 ---
 
-## 📄 Documentación del Trabajo Práctico
+## Documentación del Proyecto
 
-* **[`decisiones.md`](https://www.google.com/search?q=./decisiones.md):** Justificación técnica sobre la selección de imágenes base, estructura multi-stage, manejo de secretos y arquitectura de red.
-
-
-* **[`evidencias.md`](https://www.google.com/search?q=./evidencias.md):** Capturas de pantalla de la aplicación en ejecución, prueba de persistencia de datos y evidencia de imágenes publicadas en GitHub Packages.
+* **[`decisiones.md`](./decisiones.md):** Registro de decisiones técnicas de los TPs 1 a 9 (Git, Docker/Compose, Planificación, CI, Testing, CD, E2E/Imagen inmutable, IaC y DevSecOps/Observabilidad).
+* **[`evidencia.md`](./evidencia.md):** Evidencia de ejecución local, persistencia de datos e imágenes publicadas.

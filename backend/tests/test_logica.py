@@ -31,6 +31,11 @@ def test_validar_titulo_largo_es_rechazado_con_limite():
     assert es_valido is False
     assert "100" in error
 
+def test_validar_titulo_valido_es_aceptado():
+    es_valido, error = validar_titulo("Preparar entrega final")
+    assert es_valido is True
+    assert error is None
+
 # -- TEST CON MOCK --
 def test_crear_tarea_llama_al_notificador_una_vez():
     # Arrange: Creamos el doble (Mock)

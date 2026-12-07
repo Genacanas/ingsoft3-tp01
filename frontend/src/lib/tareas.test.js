@@ -20,6 +20,13 @@ describe('validarTitulo', () => {
     expect(resultado.valido).toBe(false);
     expect(resultado.error).toContain('100');
   });
+
+  // CASO VÁLIDO
+  it('acepta un título válido dentro del límite', () => {
+    const resultado = validarTitulo('Preparar entrega final');
+    expect(resultado.valido).toBe(true);
+    expect(resultado.error).toBeNull();
+  });
 });
 
 describe('pendientesDe', () => {
