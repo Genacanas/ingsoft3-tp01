@@ -12,7 +12,7 @@ services:
       retries: 5
 
   backend:
-    image: ghcr.io/genacanas/backend:v0.1.0    # 👈 Se cambió build por image
+    image: ghcr.io/genacanas/ingsoft3-tp01-backend:sha-921b8ab7fb84742fc16c7cc5a4f87360fb401a6b    # Imagen inmutable publicada por CI/CD
     environment:
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db:5432/gestor_tareas_db
     ports:
@@ -22,7 +22,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: ghcr.io/genacanas/frontend:v0.1.0   # 👈 Se cambió build por image
+    image: ghcr.io/genacanas/ingsoft3-tp01-frontend:sha-921b8ab7fb84742fc16c7cc5a4f87360fb401a6b   # Imagen inmutable publicada por CI/CD
     ports:
       - "3000:80"
     depends_on:

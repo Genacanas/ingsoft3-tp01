@@ -46,11 +46,6 @@ app.add_middleware(
 def health_check():
     return {"status": "ok"}
 
-@app.get("/api/falla", tags=["Sistema"])
-def endpoint_falla_tp9():
-    """Endpoint temporal para provocar un error 500 y verificar Sentry en TP9."""
-    raise RuntimeError("Falla de prueba controlada del TP9 para Sentry")
-
 @app.get("/api/metricas", tags=["Métricas"])
 def obtener_metricas(db: Session = Depends(get_db)):
     """Obtiene métricas de cumplimiento de SLA."""
